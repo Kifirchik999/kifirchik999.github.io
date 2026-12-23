@@ -109,7 +109,7 @@ const profiles=[
 {role:['Проектирование NLP-системы для службы поддержки — от маршрутизации обращений до поиска инструкций, проверки ответов и оптимизации инференса.','Designing an NLP system for support teams covering ticket routing, guide retrieval, answer evaluation and inference optimization.'],stack:'Python, PyTorch, Transformers, BERT, Sentence Transformers, BGE-M3, BM25, Elasticsearch, Qdrant, Cross-Encoder, Ragas, vLLM'},
 {role:['Разработка персонализированного поиска и рекомендаций в продуктовом ритейле. Основные задачи — повторные покупки, холодный старт и подбор замен.','Building personalized search and recommendations for grocery retail, focusing on repeat orders, cold-start recommendations and product substitutions.'],stack:'Python, SQL, PostgreSQL, pandas, NumPy, scikit-learn, CatBoost, Word2Vec, FAISS, MLflow'}]
 function renderCases(i){
-const labels=i?['Role','Results','Proposed stack']:['Роль','Результаты','Стек сценария']
+const labels=i?['Role','Results','Tech Stack']:['Роль','Результаты','Стек']
 return '<section class="cases"><h2>'+(i?'EXPERIENCE':'ОПЫТ')+'</h2><div class="section-body">'+cases.map(([co,job,date,...rows],k)=>{
 const p=profiles[k]
 return '<article><div class="dated"><b>'+co[i]+'</b><span class="date">'+date[i]+'</span></div><i>'+job[i]+'</i><p class="scope"><b>'+labels[0]+':</b> '+p.role[i]+'</p><div class="results"><b>'+labels[1]+'</b> <span>'+(i?'(illustrative case)':'(пример сценария)')+'</span></div><ul>'+rows.map(r=>'<li>'+r[i]+'</li>').join('')+'</ul><p class="stack"><b>'+labels[2]+':</b> '+p.stack+'</p></article>'
